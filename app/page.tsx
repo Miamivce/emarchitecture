@@ -6,12 +6,14 @@ import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Portfolio from '@/components/Portfolio';
 import Contact from '@/components/Contact';
+import Backdrop from '@/components/Backdrop';
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState('home');
 
   return (
     <>
+      <Backdrop activeSection={activeSection} />
       <MenuNavigation activeSection={activeSection} onSectionChange={setActiveSection} />
       <main id="main-content" className="relative z-10">
         {/* All sections rendered in DOM for SEO - visibility controlled by CSS */}

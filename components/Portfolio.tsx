@@ -2,32 +2,47 @@
 
 import { motion } from 'framer-motion';
 
+/** The Vijverhuis model itself is drawn by <Backdrop/>; this is the copy that sits above it. */
 export default function Portfolio() {
   return (
-    <div className="relative h-screen flex items-center justify-center px-6 md:px-12 py-20 md:py-0">
-      <div className="relative z-10 max-w-4xl text-center w-full">
-        <motion.div
+    <div className="relative h-screen flex flex-col items-center px-6 md:px-12 pt-[18vh] sm:pt-[16vh]">
+      <div className="relative z-10 text-center max-w-4xl">
+        <motion.h2
+          className="font-serif font-light text-3xl sm:text-4xl md:text-5xl tracking-tight text-foreground mb-5 md:mb-6"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-light tracking-tight text-foreground mb-8 md:mb-12">
-            Portfolio
-          </h2>
+          Vijverhuis
+        </motion.h2>
 
-          <motion.div
-            className="border border-foreground/10 p-8 sm:p-12 md:p-16 lg:p-24"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <p className="text-base sm:text-lg md:text-xl font-light text-foreground/60 leading-relaxed">
-              We're currently working on some exceptional projects.
-              <br className="hidden sm:block" />
-              <br className="hidden sm:block" />
-              More information and images coming soon.
-            </p>
-          </motion.div>
+        <motion.p
+          className="text-xs sm:text-sm md:text-base tracking-[0.25em] sm:tracking-[0.3em] uppercase text-foreground/60 font-light"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+        >
+          Residential
+        </motion.p>
+
+        <motion.div
+          className="mt-8 md:mt-10"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.5 }}
+        >
+          <div className="w-16 md:w-24 h-px bg-foreground/20 mx-auto mb-6 md:mb-8" />
+          <figure className="max-w-md mx-auto">
+            <blockquote className="font-serif italic font-light text-lg sm:text-xl md:text-2xl leading-snug text-foreground/75">
+              &ldquo;When we build, let us think that we build for ever.&rdquo;
+            </blockquote>
+            <figcaption className="mt-3 text-[10px] sm:text-xs tracking-[0.2em] uppercase text-foreground/45 font-light">
+              John Ruskin
+            </figcaption>
+          </figure>
+          <p className="mt-5 md:mt-6 text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/45 font-light">
+            Our portfolio grows one finished project at a time
+          </p>
         </motion.div>
       </div>
     </div>
