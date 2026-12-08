@@ -1,4 +1,6 @@
-export default function Hero() {
+import type { Dict } from '@/lib/i18n';
+
+export default function Hero({ t }: { t: Dict }) {
   return (
     <div className="relative h-screen flex items-center justify-center px-6 md:px-12">
       <div className="relative z-10 text-center max-w-4xl px-4">
@@ -13,10 +15,10 @@ export default function Hero() {
           className="rise space-y-3 md:space-y-4"
          style={{ animationDelay: '0.2s' }}>
           <p className="text-sm sm:text-base md:text-lg tracking-[0.25em] sm:tracking-[0.3em] uppercase text-foreground/70 font-light">
-            Architect
+            {t.hero.role}
           </p>
           <p className="text-xs sm:text-sm md:text-base tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light">
-            Brasschaat · Antwerp
+            {t.hero.place}
           </p>
         </div>
 

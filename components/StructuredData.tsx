@@ -1,4 +1,8 @@
-export default function StructuredData() {
+import { DICT, PATH, SITE, type Lang } from '@/lib/i18n';
+
+export default function StructuredData({ lang }: { lang: Lang }) {
+  const m = DICT[lang].meta;
+  const page = SITE + PATH[lang];
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -75,22 +79,17 @@ export default function StructuredData() {
         publisher: {
           '@id': 'https://em-architecture.com/#organization',
         },
-        inLanguage: 'en',
+        inLanguage: ['en', 'nl'],
       },
       {
         '@type': 'WebPage',
-        '@id': 'https://em-architecture.com/#webpage',
-        url: 'https://em-architecture.com',
-        name: 'EM Architecture | Architect in Brasschaat & Antwerp',
-        isPartOf: {
-          '@id': 'https://em-architecture.com/#website',
-        },
-        about: {
-          '@id': 'https://em-architecture.com/#organization',
-        },
-        description:
-          'High-end architectural design studio in Brasschaat and Antwerp. Exceptional residential and commercial architecture with a focus on timeless, sophisticated design.',
-        inLanguage: 'en',
+        '@id': `${page}#webpage`,
+        url: page,
+        name: m.title,
+        isPartOf: { '@id': 'https://em-architecture.com/#website' },
+        about: { '@id': 'https://em-architecture.com/#organization' },
+        description: m.description,
+        inLanguage: lang,
       },
       {
         '@type': 'Service',

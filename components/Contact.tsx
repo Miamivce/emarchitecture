@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import type { Dict } from '@/lib/i18n';
 
-export default function Contact() {
+export default function Contact({ t }: { t: Dict }) {
+  const c = t.contact;
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -28,7 +30,7 @@ export default function Contact() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to send message');
+        throw new Error(data.error || c.failed);
       }
 
       setStatus('success');
@@ -38,7 +40,7 @@ export default function Contact() {
       setTimeout(() => setStatus('idle'), 5000);
     } catch (error) {
       setStatus('error');
-      setErrorMessage(error instanceof Error ? error.message : 'Failed to send message');
+      setErrorMessage(error instanceof Error ? error.message : c.failed);
     }
   };
 
@@ -55,7 +57,7 @@ export default function Contact() {
         <div className="reveal"
         >
           <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-light tracking-tight text-foreground mb-6 md:mb-8 text-center">
-            Contact
+            {c.title}
           </h2>
 
           <form
@@ -67,7 +69,7 @@ export default function Contact() {
                 htmlFor="name"
                 className="block text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light mb-2 sm:mb-3"
               >
-                Name
+                {c.name}
               </label>
               <input
                 type="text"
@@ -77,7 +79,7 @@ export default function Contact() {
                 onChange={handleChange}
                 required
                 className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-transparent border border-foreground/10 text-foreground text-sm sm:text-base placeholder-foreground/30 focus:outline-none focus:border-accent transition-colors duration-300 font-light"
-                placeholder="Your name"
+                placeholder={c.namePh}
               />
             </div>
 
@@ -86,7 +88,7 @@ export default function Contact() {
                 htmlFor="email"
                 className="block text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light mb-2 sm:mb-3"
               >
-                Email
+                {c.email}
               </label>
               <input
                 type="email"
@@ -96,7 +98,7 @@ export default function Contact() {
                 onChange={handleChange}
                 required
                 className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-transparent border border-foreground/10 text-foreground text-sm sm:text-base placeholder-foreground/30 focus:outline-none focus:border-accent transition-colors duration-300 font-light"
-                placeholder="your@email.com"
+                placeholder={c.emailPh}
               />
             </div>
 
@@ -105,7 +107,7 @@ export default function Contact() {
                 htmlFor="message"
                 className="block text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light mb-2 sm:mb-3"
               >
-                Message
+                {c.message}
               </label>
               <textarea
                 id="message"
@@ -115,7 +117,7 @@ export default function Contact() {
                 required
                 rows={5}
                 className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-transparent border border-foreground/10 text-foreground text-sm sm:text-base placeholder-foreground/30 focus:outline-none focus:border-accent transition-colors duration-300 resize-none font-light"
-                placeholder="Tell us about your project..."
+                placeholder={c.messagePh}
               />
             </div>
 
@@ -125,14 +127,14 @@ export default function Contact() {
                 disabled={status === 'loading'}
                 className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 border border-foreground/20 text-foreground hover:bg-foreground hover:text-background transition-all duration-300 tracking-[0.15em] sm:tracking-[0.2em] uppercase text-xs sm:text-sm font-light disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
               >
-                {status === 'loading' ? 'Sending...' : 'Send Message'}
+                {status === 'loading' ? c.sending : c.send}
               </button>
 
               {status === 'success' && (
                 <p
                   className="rise text-sm text-accent"
                 >
-                  Message sent successfully!
+                  {c.sent}
                 </p>
               )}
 
@@ -151,7 +153,7 @@ export default function Contact() {
               className="reveal text-center space-y-3 md:space-y-4"
              style={{ transitionDelay: '0.3s' }}>
               <p className="text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light">
-                Email
+                {c.email}
               </p>
               <a
                 href="mailto:info@em-architecture.com"
@@ -165,12 +167,12 @@ export default function Contact() {
               className="reveal text-center space-y-3 md:space-y-4"
              style={{ transitionDelay: '0.4s' }}>
               <p className="text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light">
-                Location
+                {c.location}
               </p>
               <p className="text-sm sm:text-base text-foreground/80 font-light">
-                Brasschaat · Antwerp
+                {t.hero.place}
                 <br />
-                Belgium
+                {c.country}
               </p>
             </div>
           </div>

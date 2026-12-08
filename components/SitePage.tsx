@@ -6,11 +6,13 @@ import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Portfolio from '@/components/Portfolio';
 import Contact from '@/components/Contact';
+import { DICT, type Lang } from '@/lib/i18n';
 import { LightStudyBackground, VijverhuisBackground } from '@/components/Backdrop';
 
 const SECTIONS = ['home', 'about', 'portfolio', 'contact'] as const;
 
-export default function Home() {
+export default function SitePage({ lang }: { lang: Lang }) {
+  const t = DICT[lang];
   const [activeSection, setActiveSection] = useState('home');
 
   // the section that fills most of the screen is the active one in the menu
@@ -55,21 +57,21 @@ export default function Home() {
 
   return (
     <>
-      <MenuNavigation activeSection={activeSection} />
+      <MenuNavigation activeSection={activeSection} lang={lang} />
       <main id="main-content" className="relative z-10">
-        <section id="home" aria-label="Home section" className="relative">
+        <section id="home" aria-label={t.nav.home} className="relative">
           <LightStudyBackground />
-          <Hero />
+          <Hero t={t} />
         </section>
-        <section id="about" aria-label="About section">
-          <About />
+        <section id="about" aria-label={t.nav.about}>
+          <About t={t} />
         </section>
-        <section id="portfolio" aria-label="Portfolio section" className="relative">
+        <section id="portfolio" aria-label={t.nav.portfolio} className="relative">
           <VijverhuisBackground />
-          <Portfolio />
+          <Portfolio t={t} />
         </section>
-        <section id="contact" aria-label="Contact section">
-          <Contact />
+        <section id="contact" aria-label={t.nav.contact}>
+          <Contact t={t} />
         </section>
       </main>
     </>
