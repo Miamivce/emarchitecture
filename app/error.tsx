@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
 
 export default function Error({
   error,
@@ -17,10 +16,7 @@ export default function Error({
   return (
     <div className="relative h-screen flex items-center justify-center px-6 md:px-12">
       <div className="relative z-10 text-center max-w-2xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+        <div className="rise"
         >
           <h1 className="font-serif font-light text-4xl md:text-6xl tracking-tight text-foreground mb-6">
             Something went wrong
@@ -34,7 +30,7 @@ export default function Error({
           >
             Try Again
           </button>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

@@ -6,14 +6,15 @@ import StructuredData from "@/components/StructuredData";
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["300", "400"],
   display: "swap",
 });
 
@@ -25,8 +26,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://emarchitecture.be'),
-  title: "EM Architecture | Architect Brasschaat Antwerp",
-  description: "High-end architectural design studio in Brasschaat and Antwerp. Exceptional residential and commercial architecture with a focus on timeless, sophisticated design.",
+  title: "EM Architecture | Architect in Brasschaat & Antwerp",
+  description: "EM Architecture is an architect in Brasschaat and Antwerp for high-end homes, renovations, interiors and commercial spaces. Timeless design, built around light and material.",
   keywords: "architect Brasschaat, architect Antwerp, architecture Brasschaat, architecture Antwerp, high-end architect Belgium, luxury architect, EM Architecture, residential architecture, commercial architecture",
   authors: [{ name: "EM Architecture" }],
   creator: "EM Architecture",
@@ -43,11 +44,11 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://emarchitecture.be',
+    canonical: '/',
   },
   openGraph: {
     type: "website",
-    locale: "nl_BE",
+    locale: "en_GB",
     url: "https://emarchitecture.be",
     siteName: "EM Architecture",
     title: "EM Architecture | Architect Brasschaat Antwerp",
@@ -81,10 +82,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="nl">
+    <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <meta name="theme-color" content="#faf9f7" />
         <StructuredData />
       </head>

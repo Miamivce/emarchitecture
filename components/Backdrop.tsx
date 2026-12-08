@@ -13,8 +13,14 @@ function useVisibility(ref: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const a = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
-    const b = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '100% 0px' });
+    // a section that only touches the screen edge counts as intersecting, so ask for 1% real overlap
+    const a = new IntersectionObserver((entries) => {
+      const e = entries[entries.length - 1]; // several can arrive at once: the last is current
+      setOnScreen(e.intersectionRatio >= 0.01);
+    }, { threshold: [0, 0.01] });
+    const b = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setNear(true), {
+      rootMargin: '100% 0px',
+    });
     a.observe(el);
     b.observe(el);
     return () => {

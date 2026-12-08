@@ -1,16 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 
 export default function NotFound() {
   return (
     <div className="relative h-screen flex items-center justify-center px-6 md:px-12">
       <div className="relative z-10 text-center max-w-2xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+        <div className="rise"
         >
           <h1 className="font-serif font-light text-6xl md:text-8xl tracking-tight text-foreground mb-6">
             404
@@ -19,7 +15,7 @@ export default function NotFound() {
             Page not found
           </p>
           <p className="text-base md:text-lg text-foreground/60 font-light mb-12">
-            The page you're looking for doesn't exist or has been moved.
+            The page you&apos;re looking for doesn&apos;t exist or has been moved.
           </p>
           <Link
             href="/"
@@ -27,7 +23,7 @@ export default function NotFound() {
           >
             Return Home
           </Link>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

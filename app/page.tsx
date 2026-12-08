@@ -38,13 +38,24 @@ export default function Home() {
     return () => io.disconnect();
   }, []);
 
-  const goTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  // fade sections in the first time they scroll into view (CSS does the animation)
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }),
+      { threshold: 0.15 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   return (
     <>
-      <MenuNavigation activeSection={activeSection} onSectionChange={goTo} />
+      <MenuNavigation activeSection={activeSection} />
       <main id="main-content" className="relative z-10">
         <section id="home" aria-label="Home section" className="relative">
           <LightStudyBackground />

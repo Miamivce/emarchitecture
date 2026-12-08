@@ -33,10 +33,11 @@ export default function StructuredData() {
         '@type': 'ProfessionalService',
         '@id': 'https://emarchitecture.be/#service',
         name: 'EM Architecture',
-        image: 'https://emarchitecture.be/og-image.jpg',
+        image: ['https://emarchitecture.be/og-image.jpg', 'https://emarchitecture.be/images/about-portrait.jpg'],
+        logo: 'https://emarchitecture.be/icon.png',
         description:
           'High-end architectural design studio in Brasschaat and Antwerp. Exceptional residential and commercial architecture with a focus on timeless, sophisticated design.',
-        priceRange: '$$$',
+        priceRange: '€€€',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Brasschaat',
@@ -74,13 +75,13 @@ export default function StructuredData() {
         publisher: {
           '@id': 'https://emarchitecture.be/#organization',
         },
-        inLanguage: 'nl-BE',
+        inLanguage: 'en',
       },
       {
         '@type': 'WebPage',
         '@id': 'https://emarchitecture.be/#webpage',
         url: 'https://emarchitecture.be',
-        name: 'EM Architecture | Architect Brasschaat Antwerp',
+        name: 'EM Architecture | Architect in Brasschaat & Antwerp',
         isPartOf: {
           '@id': 'https://emarchitecture.be/#website',
         },
@@ -89,7 +90,7 @@ export default function StructuredData() {
         },
         description:
           'High-end architectural design studio in Brasschaat and Antwerp. Exceptional residential and commercial architecture with a focus on timeless, sophisticated design.',
-        inLanguage: 'nl-BE',
+        inLanguage: 'en',
       },
       {
         '@type': 'Service',
@@ -120,48 +121,6 @@ export default function StructuredData() {
         },
         areaServed: ['Brasschaat', 'Antwerp', 'Belgium'],
         description: 'Architectural renovation and restoration services',
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': 'https://emarchitecture.be/#faq',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Where is EM Architecture located?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'EM Architecture is based in Brasschaat and Antwerp, Belgium, serving the surrounding regions.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'What services does EM Architecture offer?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'EM Architecture offers residential architecture, commercial design, renovation and restoration, interior architecture, and design consultation services.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'What areas does EM Architecture serve?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'EM Architecture serves Brasschaat, Antwerp, Antwerpen, and surrounding regions in Belgium.',
-            },
-          },
-        ],
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': 'https://emarchitecture.be/#breadcrumb',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: 'https://emarchitecture.be',
-          },
-        ],
       },
     ],
   };

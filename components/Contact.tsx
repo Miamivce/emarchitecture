@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { useState } from 'react';
 
 export default function Contact() {
@@ -53,24 +52,16 @@ export default function Contact() {
   return (
     <div className="relative min-h-screen flex items-center justify-center px-6 md:px-12 py-20 md:py-12">
       <div className="relative z-10 max-w-2xl w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.8 }}
+        <div className="reveal"
         >
           <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-light tracking-tight text-foreground mb-6 md:mb-8 text-center">
             Contact
           </h2>
 
-          <motion.form
+          <form
             onSubmit={handleSubmit}
-            className="space-y-5 md:space-y-6 mb-8 md:mb-12"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
+            className="reveal space-y-5 md:space-y-6 mb-8 md:mb-12"
+           style={{ transitionDelay: '0.2s' }}>
             <div>
               <label
                 htmlFor="name"
@@ -138,35 +129,27 @@ export default function Contact() {
               </button>
 
               {status === 'success' && (
-                <motion.p
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-sm text-accent"
+                <p
+                  className="rise text-sm text-accent"
                 >
                   Message sent successfully!
-                </motion.p>
+                </p>
               )}
 
               {status === 'error' && (
-                <motion.p
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-sm text-red-600"
+                <p
+                  className="rise text-sm text-red-600"
                 >
                   {errorMessage}
-                </motion.p>
+                </p>
               )}
             </div>
-          </motion.form>
+          </form>
 
           <div className="space-y-6 md:space-y-8">
-            <motion.div
-              className="text-center space-y-3 md:space-y-4"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
+            <div
+              className="reveal text-center space-y-3 md:space-y-4"
+             style={{ transitionDelay: '0.3s' }}>
               <p className="text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light">
                 Email
               </p>
@@ -176,15 +159,11 @@ export default function Contact() {
               >
                 info@em-architecture.com
               </a>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="text-center space-y-3 md:space-y-4"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
+            <div
+              className="reveal text-center space-y-3 md:space-y-4"
+             style={{ transitionDelay: '0.4s' }}>
               <p className="text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light">
                 Location
               </p>
@@ -193,9 +172,9 @@ export default function Contact() {
                 <br />
                 Belgium
               </p>
-            </motion.div>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );
