@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 /** The Vijverhuis model itself is drawn by <Backdrop/>; this is the copy that sits above it. */
 export default function Portfolio() {
   return (
-    <div className="relative h-screen flex flex-col items-center px-6 md:px-12 pt-[18vh] sm:pt-[16vh]">
+    <div className="relative h-screen flex flex-col items-center px-6 md:px-12 pt-[17vh] sm:pt-[12vh]">
       <div className="relative z-10 text-center max-w-4xl">
         <motion.h2
           className="font-serif font-light text-3xl sm:text-4xl md:text-5xl tracking-tight text-foreground mb-5 md:mb-6"
@@ -32,8 +32,8 @@ export default function Portfolio() {
           transition={{ duration: 1, delay: 0.5 }}
         >
           <div className="w-16 md:w-24 h-px bg-foreground/20 mx-auto mb-6 md:mb-8" />
-          <figure className="max-w-md mx-auto">
-            <blockquote className="font-serif italic font-light text-lg sm:text-xl md:text-2xl leading-snug text-foreground/75">
+          <figure className="max-w-xl mx-auto">
+            <blockquote className="font-serif italic font-light text-lg sm:text-xl md:text-2xl leading-snug text-foreground/75 text-balance">
               &ldquo;When we build, let us think that we build for ever.&rdquo;
             </blockquote>
             <figcaption className="mt-3 text-[10px] sm:text-xs tracking-[0.2em] uppercase text-foreground/45 font-light">
