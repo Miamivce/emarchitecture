@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 type Scene = { start(): void; stop(): void; resize(): void };
 
@@ -31,6 +31,21 @@ function useResize(scene: React.RefObject<Scene | null>) {
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, [scene]);
+}
+
+const noop = () => () => {};
+
+/** Live result of a media query; false during server render. */
+function useMedia(query: string) {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = matchMedia(query);
+      mq.addEventListener('change', cb);
+      return () => mq.removeEventListener('change', cb);
+    },
+    () => matchMedia(query).matches,
+    () => false
+  );
 }
 
 // edges fade into the page so one section melts into the next while scrolling
@@ -74,57 +89,64 @@ export function LightStudyBackground() {
 }
 
 /**
- * Portfolio: the Vijverhuis model. Code and geometry are pre-downloaded a few seconds after the
- * landing page settles; the scene is built on the GPU when the visitor scrolls close to it, and
- * only renders while it is on screen.
+ * Portfolio: the Vijverhuis as a pre-rendered, seamlessly looping film (24 s).
+ * Best-practice background video: a light poster shows at once; the video (AV1, H.264 fallback,
+ * separate portrait cut for phones) only downloads when the visitor scrolls near, plays only
+ * while on screen, and is skipped entirely for reduced-motion and data-saver users.
  */
 export function VijverhuisBackground() {
   const wrap = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const scene = useRef<Scene | null>(null);
-  const loading = useRef(false);
-  const [ready, setReady] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
   const { onScreen, near } = useVisibility(wrap);
-  useResize(scene);
+  const portrait = useMedia('(orientation: portrait)');
+  const reduced = useMedia('(prefers-reduced-motion: reduce)');
+  const saveData = useSyncExternalStore(
+    noop,
+    () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData,
+    () => true
+  );
+  // which cut is actually playing; a new cut remounts the video (key) and starts hidden again
+  const [playingCut, setPlayingCut] = useState<string | null>(null);
+
+  const cut = portrait ? 'port' : 'land';
+  const load = !reduced && !saveData && near;
+  const playing = playingCut === cut;
 
   useEffect(() => {
-    const id = window.setTimeout(() => {
-      import('@/lib/vijverhuisScene').catch(() => {});
-      fetch('/vijverhuis/model.bin').catch(() => {});
-    }, 4000);
-    return () => window.clearTimeout(id);
-  }, []);
-
-  useEffect(() => {
-    if (!near || loading.current || !canvas.current) return;
-    loading.current = true;
-    const el = canvas.current;
-    // phones and low-core machines skip ambient occlusion and bloom
-    const lite = matchMedia('(max-width: 800px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
-    import('@/lib/vijverhuisScene')
-      .then(({ createVijverhuis }) => createVijverhuis(el, { reduce: reduceMotion(), lite }))
-      .then((s: Scene) => {
-        scene.current = s;
-        setReady(true);
-      })
-      .catch(() => {
-        // no WebGL2 or a failed download: the plain concrete background stays
-      });
-  }, [near]);
-
-  useEffect(() => {
-    if (onScreen && ready) scene.current?.start();
-    else scene.current?.stop();
-  }, [onScreen, ready]);
+    const v = video.current;
+    if (!v || !load) return;
+    if (onScreen) v.play().catch(() => {});
+    else v.pause();
+  }, [onScreen, load, cut]);
 
   return (
-    <div
-      ref={wrap}
-      aria-hidden="true"
-      className={`absolute inset-0 pointer-events-none transition-opacity duration-1000 ${ready ? 'opacity-100' : 'opacity-0'}`}
-      style={{ maskImage: edgeMask }}
-    >
-      <canvas ref={canvas} className="absolute inset-0 w-full h-full" />
+    <div ref={wrap} aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ maskImage: edgeMask }}>
+      <picture>
+        <source media="(orientation: portrait)" srcSet="/vijverhuis/poster-port.webp" type="image/webp" />
+        <img
+          src="/vijverhuis/poster-land.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      </picture>
+      {load && (
+        <video
+          key={cut}
+          ref={video}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${playing ? 'opacity-100' : 'opacity-0'}`}
+          muted
+          loop
+          playsInline
+          preload="none"
+          disablePictureInPicture
+          onPlaying={() => setPlayingCut(cut)}
+        >
+          <source src={`/vijverhuis/${cut}.av1.mp4`} type='video/mp4; codecs="av01.0.08M.08"' />
+          <source src={`/vijverhuis/${cut}.h264.mp4`} type='video/mp4; codecs="avc1.640028"' />
+        </video>
+      )}
       <div
         className="absolute inset-0"
         style={{
