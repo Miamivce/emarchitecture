@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
-type Scene = { start(): void; stop(): void; resize(): void };
+type Scene = { start(): void; stop(): void; resize(): void; destroy(): void };
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -48,9 +48,6 @@ function useMedia(query: string) {
   );
 }
 
-// edges fade into the page so one section melts into the next while scrolling
-const edgeMask = 'linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%)';
-
 /** Home: window and louvre light drifting across the concrete wall. */
 export function LightStudyBackground() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -69,7 +66,7 @@ export function LightStudyBackground() {
     });
     return () => {
       cancelled = true;
-      scene.current?.stop();
+      scene.current?.destroy();
     };
   }, []);
 
@@ -83,7 +80,6 @@ export function LightStudyBackground() {
       ref={canvas}
       aria-hidden="true"
       className="absolute inset-0 w-full h-full pointer-events-none"
-      style={{ maskImage: 'linear-gradient(to bottom, #000 80%, transparent 100%)' }}
     />
   );
 }
@@ -120,7 +116,7 @@ export function VijverhuisBackground() {
   }, [onScreen, load, cut]);
 
   return (
-    <div ref={wrap} aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ maskImage: edgeMask }}>
+    <div ref={wrap} aria-hidden="true" className="absolute inset-0 pointer-events-none">
       <picture>
         <source media="(orientation: portrait)" srcSet="/vijverhuis/poster-port.webp" type="image/webp" />
         <img
