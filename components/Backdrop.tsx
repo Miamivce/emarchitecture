@@ -145,8 +145,8 @@ export function VijverhuisBackground() {
           disablePictureInPicture
           onPlaying={() => setPlayingCut(cut)}
         >
-          <source src={`/vijverhuis/${cut}.av1.mp4`} type='video/mp4; codecs="av01.0.08M.08"' />
-          <source src={`/vijverhuis/${cut}.h264.mp4`} type='video/mp4; codecs="avc1.640028"' />
+          <source src={`/vijverhuis/${cut}-2.av1.mp4`} type='video/mp4; codecs="av01.0.08M.08"' />
+          <source src={`/vijverhuis/${cut}-2.h264.mp4`} type='video/mp4; codecs="avc1.640028"' />
         </video>
       )}
       <div
