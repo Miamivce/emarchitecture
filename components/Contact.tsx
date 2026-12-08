@@ -51,11 +51,12 @@ export default function Contact() {
   };
 
   return (
-    <div className="relative h-screen flex items-center justify-center px-6 md:px-12 overflow-y-auto py-20 md:py-12">
+    <div className="relative min-h-screen flex items-center justify-center px-6 md:px-12 py-20 md:py-12">
       <div className="relative z-10 max-w-2xl w-full">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.8 }}
         >
           <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-light tracking-tight text-foreground mb-6 md:mb-8 text-center">
@@ -66,7 +67,8 @@ export default function Contact() {
             onSubmit={handleSubmit}
             className="space-y-5 md:space-y-6 mb-8 md:mb-12"
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <div>
@@ -161,7 +163,8 @@ export default function Contact() {
             <motion.div
               className="text-center space-y-3 md:space-y-4"
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
               <p className="text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light">
@@ -178,7 +181,8 @@ export default function Contact() {
             <motion.div
               className="text-center space-y-3 md:space-y-4"
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
               <p className="text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light">

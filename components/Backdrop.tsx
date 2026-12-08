@@ -4,64 +4,89 @@ import { useEffect, useRef, useState } from 'react';
 
 type Scene = { start(): void; stop(): void; resize(): void };
 
-interface BackdropProps {
-  activeSection: string;
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Calls back with whether the element is on screen, and whether it is close to coming on screen. */
+function useVisibility(ref: React.RefObject<HTMLElement | null>) {
+  const [onScreen, setOnScreen] = useState(false);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const a = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    const b = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '100% 0px' });
+    a.observe(el);
+    b.observe(el);
+    return () => {
+      a.disconnect();
+      b.disconnect();
+    };
+  }, [ref]);
+  return { onScreen, near };
 }
 
-/**
- * Full-screen animated backgrounds behind the page content.
- * Home: the light study (louvre shadows on concrete).
- * Portfolio: the Vijverhuis model. It's pre-downloaded a few seconds after the landing page settles
- * and only built on the GPU when the visitor opens Portfolio.
- */
-export default function Backdrop({ activeSection }: BackdropProps) {
-  const lightRef = useRef<HTMLCanvasElement>(null);
-  const modelRef = useRef<HTMLCanvasElement>(null);
-  const light = useRef<Scene | null>(null);
-  const model = useRef<Scene | null>(null);
-  const modelLoading = useRef<Promise<void> | null>(null);
-  const section = useRef(activeSection);
-  section.current = activeSection;
-  const [modelReady, setModelReady] = useState(false);
-
-  const showLight = activeSection === 'home';
-  const showModel = activeSection === 'portfolio';
-
-  // light study: cheap, start straight away
+function useResize(scene: React.RefObject<Scene | null>) {
   useEffect(() => {
-    if (!lightRef.current) return;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const onResize = () => scene.current?.resize();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [scene]);
+}
+
+// edges fade into the page so one section melts into the next while scrolling
+const edgeMask = 'linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%)';
+
+/** Home: window and louvre light drifting across the concrete wall. */
+export function LightStudyBackground() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<Scene | null>(null);
+  const { onScreen } = useVisibility(canvas);
+  const visible = useRef(onScreen);
+  visible.current = onScreen;
+  useResize(scene);
+
+  useEffect(() => {
     let cancelled = false;
     import('@/lib/lightStudy').then(({ createLightStudy }) => {
-      if (cancelled || !lightRef.current) return;
-      light.current = createLightStudy(lightRef.current, { reduce });
-      if (section.current === 'home') light.current?.start();
+      if (cancelled || !canvas.current) return;
+      scene.current = createLightStudy(canvas.current, { reduce: reduceMotion() });
+      if (visible.current) scene.current?.start();
     });
     return () => {
       cancelled = true;
-      light.current?.stop();
+      scene.current?.stop();
     };
   }, []);
 
-  const loadModel = () => {
-    if (modelLoading.current || !modelRef.current) return modelLoading.current;
-    const canvas = modelRef.current;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // phones and low-core machines skip ambient occlusion and bloom
-    const lite = matchMedia('(max-width: 800px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
-    modelLoading.current = import('@/lib/vijverhuisScene')
-      .then(({ createVijverhuis }) => createVijverhuis(canvas, { reduce, lite }))
-      .then((scene: Scene) => {
-        model.current = scene;
-        setModelReady(true);
-      })
-      .catch(() => {
-        // no WebGL2 or a failed download: the plain concrete background stays
-      });
-    return modelLoading.current;
-  };
+  useEffect(() => {
+    if (onScreen) scene.current?.start();
+    else scene.current?.stop();
+  }, [onScreen]);
 
-  // once the landing page has settled, pre-download the model code and geometry (no GPU work yet)
+  return (
+    <canvas
+      ref={canvas}
+      aria-hidden="true"
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      style={{ maskImage: 'linear-gradient(to bottom, #000 80%, transparent 100%)' }}
+    />
+  );
+}
+
+/**
+ * Portfolio: the Vijverhuis model. Code and geometry are pre-downloaded a few seconds after the
+ * landing page settles; the scene is built on the GPU when the visitor scrolls close to it, and
+ * only renders while it is on screen.
+ */
+export function VijverhuisBackground() {
+  const wrap = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<Scene | null>(null);
+  const loading = useRef(false);
+  const [ready, setReady] = useState(false);
+  const { onScreen, near } = useVisibility(wrap);
+  useResize(scene);
+
   useEffect(() => {
     const id = window.setTimeout(() => {
       import('@/lib/vijverhuisScene').catch(() => {});
@@ -71,41 +96,37 @@ export default function Backdrop({ activeSection }: BackdropProps) {
   }, []);
 
   useEffect(() => {
-    if (showLight) light.current?.start();
-    else light.current?.stop();
-  }, [showLight]);
+    if (!near || loading.current || !canvas.current) return;
+    loading.current = true;
+    const el = canvas.current;
+    // phones and low-core machines skip ambient occlusion and bloom
+    const lite = matchMedia('(max-width: 800px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
+    import('@/lib/vijverhuisScene')
+      .then(({ createVijverhuis }) => createVijverhuis(el, { reduce: reduceMotion(), lite }))
+      .then((s: Scene) => {
+        scene.current = s;
+        setReady(true);
+      })
+      .catch(() => {
+        // no WebGL2 or a failed download: the plain concrete background stays
+      });
+  }, [near]);
 
   useEffect(() => {
-    if (showModel) {
-      if (model.current) model.current.start();
-      else loadModel();
-    } else {
-      model.current?.stop();
-    }
-  }, [showModel, modelReady]);
-
-  useEffect(() => {
-    const onResize = () => {
-      light.current?.resize();
-      model.current?.resize();
-    };
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
+    if (onScreen && ready) scene.current?.start();
+    else scene.current?.stop();
+  }, [onScreen, ready]);
 
   return (
-    <div className="fixed inset-0 z-[1] pointer-events-none" aria-hidden="true">
-      <canvas
-        ref={lightRef}
-        className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ${showLight ? 'opacity-100' : 'opacity-0'}`}
-      />
-      <canvas
-        ref={modelRef}
-        className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ${showModel && modelReady ? 'opacity-100' : 'opacity-0'}`}
-      />
-      {/* soft wash at top and bottom so the model scene sinks into the page */}
+    <div
+      ref={wrap}
+      aria-hidden="true"
+      className={`absolute inset-0 pointer-events-none transition-opacity duration-1000 ${ready ? 'opacity-100' : 'opacity-0'}`}
+      style={{ maskImage: edgeMask }}
+    >
+      <canvas ref={canvas} className="absolute inset-0 w-full h-full" />
       <div
-        className={`absolute inset-0 transition-opacity duration-1000 ${showModel && modelReady ? 'opacity-100' : 'opacity-0'}`}
+        className="absolute inset-0"
         style={{
           background:
             'linear-gradient(#faf9f7 0%, rgba(250,249,247,.55) 18%, rgba(250,249,247,0) 42%, rgba(250,249,247,0) 70%, rgba(250,249,247,.6) 92%, #faf9f7), radial-gradient(130% 90% at 50% 60%, rgba(250,249,247,0) 55%, rgba(250,249,247,.7))',

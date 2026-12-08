@@ -4,11 +4,12 @@ import { motion } from 'framer-motion';
 
 export default function About() {
   return (
-    <div className="relative h-screen flex items-center justify-center px-6 md:px-12 py-20 md:py-0">
+    <div className="relative min-h-screen flex items-center justify-center px-6 md:px-12 py-20 md:py-0">
       <div className="relative z-10 max-w-3xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.8 }}
         >
           <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-light tracking-tight text-foreground mb-8 md:mb-12">
@@ -19,7 +20,8 @@ export default function About() {
             <motion.p
               className="text-base sm:text-lg md:text-xl font-light"
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               EM Architecture is a high-end architectural design studio based in Brasschaat and Antwerp,
@@ -29,7 +31,8 @@ export default function About() {
             <motion.p
               className="text-base sm:text-lg md:text-xl font-light"
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
               With a meticulous attention to detail and a deep understanding of materiality, light, and form,
@@ -39,7 +42,8 @@ export default function About() {
             <motion.div
               className="pt-4 md:pt-8"
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
               <h3 className="text-sm tracking-[0.2em] uppercase text-foreground/50 font-light mb-4">
@@ -57,7 +61,8 @@ export default function About() {
             <motion.div
               className="pt-4"
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.8, delay: 0.8 }}
             >
               <h3 className="text-sm tracking-[0.2em] uppercase text-foreground/50 font-light mb-4">
