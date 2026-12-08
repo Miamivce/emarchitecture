@@ -4,9 +4,9 @@ export default function StructuredData() {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://emarchitecture.be/#organization',
+        '@id': 'https://em-architecture.com/#organization',
         name: 'EM Architecture',
-        url: 'https://emarchitecture.be',
+        url: 'https://em-architecture.com',
         email: 'info@em-architecture.com',
         address: {
           '@type': 'PostalAddress',
@@ -31,10 +31,10 @@ export default function StructuredData() {
       },
       {
         '@type': 'ProfessionalService',
-        '@id': 'https://emarchitecture.be/#service',
+        '@id': 'https://em-architecture.com/#service',
         name: 'EM Architecture',
-        image: ['https://emarchitecture.be/og-image.jpg', 'https://emarchitecture.be/images/about-portrait.jpg'],
-        logo: 'https://emarchitecture.be/icon.png',
+        image: ['https://em-architecture.com/og-image.jpg', 'https://em-architecture.com/images/about-portrait.jpg'],
+        logo: 'https://em-architecture.com/icon.png',
         description:
           'High-end architectural design studio in Brasschaat and Antwerp. Exceptional residential and commercial architecture with a focus on timeless, sophisticated design.',
         priceRange: '€€€',
@@ -49,7 +49,7 @@ export default function StructuredData() {
           latitude: 51.2913,
           longitude: 4.4913,
         },
-        url: 'https://emarchitecture.be',
+        url: 'https://em-architecture.com',
         email: 'info@em-architecture.com',
         openingHoursSpecification: {
           '@type': 'OpeningHoursSpecification',
@@ -68,25 +68,25 @@ export default function StructuredData() {
       },
       {
         '@type': 'WebSite',
-        '@id': 'https://emarchitecture.be/#website',
-        url: 'https://emarchitecture.be',
+        '@id': 'https://em-architecture.com/#website',
+        url: 'https://em-architecture.com',
         name: 'EM Architecture',
         description: 'High-end architectural design studio',
         publisher: {
-          '@id': 'https://emarchitecture.be/#organization',
+          '@id': 'https://em-architecture.com/#organization',
         },
         inLanguage: 'en',
       },
       {
         '@type': 'WebPage',
-        '@id': 'https://emarchitecture.be/#webpage',
-        url: 'https://emarchitecture.be',
+        '@id': 'https://em-architecture.com/#webpage',
+        url: 'https://em-architecture.com',
         name: 'EM Architecture | Architect in Brasschaat & Antwerp',
         isPartOf: {
-          '@id': 'https://emarchitecture.be/#website',
+          '@id': 'https://em-architecture.com/#website',
         },
         about: {
-          '@id': 'https://emarchitecture.be/#organization',
+          '@id': 'https://em-architecture.com/#organization',
         },
         description:
           'High-end architectural design studio in Brasschaat and Antwerp. Exceptional residential and commercial architecture with a focus on timeless, sophisticated design.',
@@ -94,30 +94,30 @@ export default function StructuredData() {
       },
       {
         '@type': 'Service',
-        '@id': 'https://emarchitecture.be/#service-residential',
+        '@id': 'https://em-architecture.com/#service-residential',
         serviceType: 'Residential Architecture',
         provider: {
-          '@id': 'https://emarchitecture.be/#organization',
+          '@id': 'https://em-architecture.com/#organization',
         },
         areaServed: ['Brasschaat', 'Antwerp', 'Belgium'],
         description: 'High-end residential architectural design services',
       },
       {
         '@type': 'Service',
-        '@id': 'https://emarchitecture.be/#service-commercial',
+        '@id': 'https://em-architecture.com/#service-commercial',
         serviceType: 'Commercial Design',
         provider: {
-          '@id': 'https://emarchitecture.be/#organization',
+          '@id': 'https://em-architecture.com/#organization',
         },
         areaServed: ['Brasschaat', 'Antwerp', 'Belgium'],
         description: 'Sophisticated commercial architectural design',
       },
       {
         '@type': 'Service',
-        '@id': 'https://emarchitecture.be/#service-renovation',
+        '@id': 'https://em-architecture.com/#service-renovation',
         serviceType: 'Renovation & Restoration',
         provider: {
-          '@id': 'https://emarchitecture.be/#organization',
+          '@id': 'https://em-architecture.com/#organization',
         },
         areaServed: ['Brasschaat', 'Antwerp', 'Belgium'],
         description: 'Architectural renovation and restoration services',

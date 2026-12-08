@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://emarchitecture.be'),
+  metadataBase: new URL('https://em-architecture.com'),
   title: "EM Architecture | Architect in Brasschaat & Antwerp",
   description: "EM Architecture is an architect in Brasschaat and Antwerp for high-end homes, renovations, interiors and commercial spaces. Timeless design, built around light and material.",
   keywords: "architect Brasschaat, architect Antwerp, architecture Brasschaat, architecture Antwerp, high-end architect Belgium, luxury architect, EM Architecture, residential architecture, commercial architecture",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: "https://emarchitecture.be",
+    url: "https://em-architecture.com",
     siteName: "EM Architecture",
     title: "EM Architecture | Architect Brasschaat Antwerp",
     description: "High-end architectural design studio in Brasschaat and Antwerp. Exceptional residential and commercial architecture.",

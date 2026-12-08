@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://emarchitecture.be/sitemap.xml',
+    sitemap: 'https://em-architecture.com/sitemap.xml',
   };
 }

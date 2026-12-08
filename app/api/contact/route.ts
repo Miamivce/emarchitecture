@@ -130,7 +130,7 @@ export async function POST(req: NextRequest) {
                 EM Architecture
               </p>
               <p style="color: rgba(26, 26, 26, 0.3); font-size: 10px; margin: 8px 0 0 0; font-family: 'Inter', sans-serif;">
-                emarchitecture.be
+                em-architecture.com
               </p>
             </div>
           </div>
