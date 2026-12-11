@@ -24,18 +24,17 @@ export default function About({ t }: { t: Dict }) {
           </h2>
           <div style={{ transitionDelay: '0.1s' }} className="reveal mt-6 h-px w-20 md:w-24 bg-foreground/25 mx-auto md:mx-0" />
 
-          <p style={{ transitionDelay: '0.2s' }}
-            className="reveal mt-10 text-[0.88rem] sm:text-[0.93rem] font-light leading-[2] tracking-[0.015em] text-foreground/80 max-w-[33rem] mx-auto md:mx-0 text-balance"
-          >
-            {a.p1}
-          </p>
-          <p style={{ transitionDelay: '0.3s' }}
-            className="reveal mt-6 text-[0.88rem] sm:text-[0.93rem] font-light leading-[2] tracking-[0.015em] text-foreground/80 max-w-[33rem] mx-auto md:mx-0 text-balance"
-          >
-            {a.p2}
-          </p>
+          {a.paras.map((para, i) => (
+            <p
+              key={i}
+              style={{ transitionDelay: `${0.2 + i * 0.1}s` }}
+              className={`reveal ${i === 0 ? 'mt-10' : 'mt-6'} text-[0.88rem] sm:text-[0.93rem] font-light leading-[2] tracking-[0.015em] text-foreground/80 max-w-[33rem] mx-auto md:mx-0 text-balance`}
+            >
+              {para}
+            </p>
+          ))}
 
-          <div style={{ transitionDelay: '0.4s' }} className="reveal mt-14 grid sm:grid-cols-2 gap-10 max-w-xl mx-auto md:mx-0">
+          <div style={{ transitionDelay: '0.5s' }} className="reveal mt-14 grid sm:grid-cols-2 gap-10 max-w-xl mx-auto md:mx-0">
             <div>
               <h3 className="text-[0.62rem] font-medium tracking-[0.32em] uppercase text-foreground/60 font-light mb-4">{a.servicesTitle}</h3>
               <ul className="text-[0.8rem] sm:text-[0.84rem] leading-[2.1] tracking-[0.015em] font-light text-foreground/80">

@@ -10,8 +10,11 @@ const en = {
   about: {
     title: 'About',
     alt: 'Portrait of the architect behind EM Architecture',
-    p1: 'EM Architecture is an architecture studio in Brasschaat and Antwerp for high-end homes, renovations and interiors. We design timeless spaces with a contemporary eye.',
-    p2: 'With close attention to detail and a sharp feel for material, light and form, we make architecture that is beautiful and stays that way.',
+    paras: [
+      'At EM Architecture, we believe high-end architecture begins with an understanding of place and people.',
+      'Based in Brasschaat and Antwerp, our studio is driven by a deep love and understanding for natural materials, light, proportion and the way spaces can shape everyday life.',
+      'We look for a balance between simplicity and character, architectural clarity and human warmth. Creating spaces that feel connected to their surroundings and, above all, to the people who live in them.',
+    ],
     servicesTitle: 'Services',
     services: ['Residential Architecture', 'Commercial Design', 'Renovation & Restoration', 'Interior Architecture', 'Design Consultation'],
     areasTitle: 'Areas served',
@@ -52,8 +55,11 @@ const nl: typeof en = {
   about: {
     title: 'Over',
     alt: 'Portret van de architect achter EM Architecture',
-    p1: 'EM Architecture is een architectenbureau in Brasschaat en Antwerpen voor hoogwaardige woningen, verbouwingen en interieurs. We ontwerpen tijdloze ruimtes met een hedendaagse blik.',
-    p2: 'Met veel aandacht voor detail en een scherp gevoel voor materiaal, licht en vorm maken we architectuur die mooi is en mooi blijft.',
+    paras: [
+      'Bij EM Architecture geloven we dat hoogwaardige architectuur begint bij inzicht in de plek en de mensen.',
+      'Vanuit Brasschaat en Antwerpen werkt ons bureau met een grote liefde voor en kennis van natuurlijke materialen, licht, verhoudingen en de manier waarop ruimtes het dagelijkse leven vormgeven.',
+      'We zoeken het evenwicht tussen eenvoud en karakter, architecturale helderheid en menselijke warmte. Zo creëren we ruimtes die verbonden voelen met hun omgeving en vooral met de mensen die er wonen.',
+    ],
     servicesTitle: 'Diensten',
     services: ['Nieuwbouw en woningbouw', 'Commerciële projecten', 'Verbouwing en renovatie', 'Interieurarchitectuur', 'Ontwerpadvies'],
     areasTitle: 'Regio',
