@@ -8,7 +8,7 @@ export default function MenuNavigation({ activeSection, lang }: { activeSection:
   const t = DICT[lang].nav;
   return (
     <nav className="rise fixed top-0 right-0 z-50 p-6 md:p-12" style={{ animationDelay: '0.5s' }} aria-label={t.label}>
-      <ul className="flex flex-col items-end gap-4 md:gap-6 text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase">
+      <ul className="flex flex-col items-end gap-4 md:gap-6 text-[0.7rem] sm:text-[0.75rem] font-medium tracking-[0.3em] uppercase">
         {SECTIONS.map((id) => {
           const active = activeSection === id;
           return (
@@ -17,7 +17,7 @@ export default function MenuNavigation({ activeSection, lang }: { activeSection:
                 href={`#${id}`}
                 aria-current={active ? 'true' : undefined}
                 className={`relative font-light transition-colors duration-300 ${
-                  active ? 'text-foreground' : 'text-foreground/40 hover:text-foreground/70 active:text-foreground'
+                  active ? 'text-foreground' : 'text-foreground/55 hover:text-foreground/80 active:text-foreground'
                 }`}
               >
                 <span
@@ -30,7 +30,7 @@ export default function MenuNavigation({ activeSection, lang }: { activeSection:
             </li>
           );
         })}
-        <li className="mt-2 md:mt-3 flex gap-2 text-[0.7rem] sm:text-xs font-light" aria-label={t.language}>
+        <li className="mt-2 md:mt-3 flex gap-2 text-[0.68rem] sm:text-[0.72rem] tracking-[0.3em] font-medium" aria-label={t.language}>
           {LANGS.map((l, i) => (
             <span key={l} className="flex gap-2">
               {i > 0 && <span className="text-foreground/20">/</span>}
@@ -40,7 +40,7 @@ export default function MenuNavigation({ activeSection, lang }: { activeSection:
                 lang={l}
                 aria-current={l === lang ? 'page' : undefined}
                 className={`transition-colors duration-300 ${
-                  l === lang ? 'text-foreground' : 'text-foreground/40 hover:text-foreground/70'
+                  l === lang ? 'text-foreground' : 'text-foreground/55 hover:text-foreground/80'
                 }`}
               >
                 {l}

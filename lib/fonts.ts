@@ -1,16 +1,10 @@
-import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { Cormorant_Garamond } from 'next/font/google';
 
+// one family for the whole site, the same one as the logo
 export const cormorant = Cormorant_Garamond({
   variable: '--font-cormorant',
   subsets: ['latin'],
-  weight: ['300', '400'], // 400 is the logo's weight
+  weight: ['400', '500'],
   style: ['normal', 'italic'],
-  display: 'swap',
-});
-
-export const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
-  weight: ['300', '400'],
   display: 'swap',
 });

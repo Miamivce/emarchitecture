@@ -56,7 +56,7 @@ export default function Contact({ t }: { t: Dict }) {
       <div className="relative z-10 max-w-2xl w-full">
         <div className="reveal"
         >
-          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-light tracking-tight text-foreground mb-6 md:mb-8 text-center">
+          <h2 className="font-serif text-xl sm:text-2xl md:text-3xl font-light tracking-[0.06em] text-foreground mb-6 md:mb-8 text-center">
             {c.title}
           </h2>
 
@@ -67,7 +67,7 @@ export default function Contact({ t }: { t: Dict }) {
             <div>
               <label
                 htmlFor="name"
-                className="block text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light mb-2 sm:mb-3"
+                className="block text-[0.7rem] sm:text-[0.75rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light mb-2 sm:mb-3"
               >
                 {c.name}
               </label>
@@ -78,7 +78,7 @@ export default function Contact({ t }: { t: Dict }) {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-transparent border border-foreground/10 text-foreground text-sm sm:text-base placeholder-foreground/30 focus:outline-none focus:border-accent transition-colors duration-300 font-light"
+                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-transparent border border-foreground/10 text-foreground text-base tracking-[0.02em] placeholder-foreground/45 focus:outline-none focus:border-accent transition-colors duration-300 font-light"
                 placeholder={c.namePh}
               />
             </div>
@@ -86,7 +86,7 @@ export default function Contact({ t }: { t: Dict }) {
             <div>
               <label
                 htmlFor="email"
-                className="block text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light mb-2 sm:mb-3"
+                className="block text-[0.7rem] sm:text-[0.75rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light mb-2 sm:mb-3"
               >
                 {c.email}
               </label>
@@ -97,7 +97,7 @@ export default function Contact({ t }: { t: Dict }) {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-transparent border border-foreground/10 text-foreground text-sm sm:text-base placeholder-foreground/30 focus:outline-none focus:border-accent transition-colors duration-300 font-light"
+                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-transparent border border-foreground/10 text-foreground text-base tracking-[0.02em] placeholder-foreground/45 focus:outline-none focus:border-accent transition-colors duration-300 font-light"
                 placeholder={c.emailPh}
               />
             </div>
@@ -105,7 +105,7 @@ export default function Contact({ t }: { t: Dict }) {
             <div>
               <label
                 htmlFor="message"
-                className="block text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light mb-2 sm:mb-3"
+                className="block text-[0.7rem] sm:text-[0.75rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light mb-2 sm:mb-3"
               >
                 {c.message}
               </label>
@@ -116,7 +116,7 @@ export default function Contact({ t }: { t: Dict }) {
                 onChange={handleChange}
                 required
                 rows={5}
-                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-transparent border border-foreground/10 text-foreground text-sm sm:text-base placeholder-foreground/30 focus:outline-none focus:border-accent transition-colors duration-300 resize-none font-light"
+                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-transparent border border-foreground/10 text-foreground text-base tracking-[0.02em] placeholder-foreground/45 focus:outline-none focus:border-accent transition-colors duration-300 resize-none font-light"
                 placeholder={c.messagePh}
               />
             </div>
@@ -125,7 +125,7 @@ export default function Contact({ t }: { t: Dict }) {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 border border-foreground/20 text-foreground hover:bg-foreground hover:text-background transition-all duration-300 tracking-[0.15em] sm:tracking-[0.2em] uppercase text-xs sm:text-sm font-light disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
+                className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 border border-foreground/20 text-foreground hover:bg-foreground hover:text-background transition-all duration-300 tracking-[0.3em] uppercase text-[0.72rem] sm:text-[0.78rem] font-medium font-light disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
               >
                 {status === 'loading' ? c.sending : c.send}
               </button>
@@ -152,12 +152,12 @@ export default function Contact({ t }: { t: Dict }) {
             <div
               className="reveal text-center space-y-3 md:space-y-4"
              style={{ transitionDelay: '0.3s' }}>
-              <p className="text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light">
+              <p className="text-[0.7rem] sm:text-[0.75rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light">
                 {c.email}
               </p>
               <a
                 href="mailto:info@em-architecture.com"
-                className="block text-sm sm:text-base text-foreground/80 hover:text-accent transition-colors duration-300 active:text-accent"
+                className="block text-base tracking-[0.04em] text-foreground/80 hover:text-accent transition-colors duration-300 active:text-accent"
               >
                 info@em-architecture.com
               </a>
@@ -166,10 +166,10 @@ export default function Contact({ t }: { t: Dict }) {
             <div
               className="reveal text-center space-y-3 md:space-y-4"
              style={{ transitionDelay: '0.4s' }}>
-              <p className="text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light">
+              <p className="text-[0.7rem] sm:text-[0.75rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light">
                 {c.location}
               </p>
-              <p className="text-sm sm:text-base text-foreground/80 font-light">
+              <p className="text-base tracking-[0.04em] text-foreground/80 font-light">
                 {t.hero.place}
                 <br />
                 {c.country}

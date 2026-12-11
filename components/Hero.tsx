@@ -16,7 +16,7 @@ export default function Hero({ t }: { t: Dict }) {
         <div
           className="rise space-y-3 md:space-y-4"
          style={{ animationDelay: '0.2s' }}>
-          <p className="text-xs sm:text-sm md:text-base tracking-[0.15em] sm:tracking-[0.2em] uppercase text-foreground/50 font-light">
+          <p className="text-[0.72rem] sm:text-[0.8rem] font-medium tracking-[0.35em] sm:tracking-[0.4em] uppercase text-foreground/60 font-light">
             {t.hero.place}
           </p>
         </div>
