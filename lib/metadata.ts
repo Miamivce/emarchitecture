@@ -35,9 +35,9 @@ export function buildMetadata(lang: Lang): Metadata {
       siteName: 'EM Architecture',
       title: m.title,
       description: m.description,
-      images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: m.title }],
+      images: [{ url: '/og-image-2.jpg', width: 1200, height: 630, alt: m.title }],
     },
-    twitter: { card: 'summary_large_image', title: m.title, description: m.description, images: ['/og-image.jpg'] },
+    twitter: { card: 'summary_large_image', title: m.title, description: m.description, images: ['/og-image-2.jpg'] },
     other: {
       'geo.region': 'BE-VAN',
       'geo.placename': 'Brasschaat',

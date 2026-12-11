@@ -37,7 +37,7 @@ export default function StructuredData({ lang }: { lang: Lang }) {
         '@type': 'ProfessionalService',
         '@id': 'https://em-architecture.com/#service',
         name: 'EM Architecture',
-        image: ['https://em-architecture.com/og-image.jpg', 'https://em-architecture.com/images/about-portrait.jpg'],
+        image: ['https://em-architecture.com/og-image-2.jpg', 'https://em-architecture.com/images/about-portrait.jpg'],
         logo: 'https://em-architecture.com/icon.png',
         description:
           'High-end architectural design studio in Brasschaat and Antwerp. Exceptional residential and commercial architecture with a focus on timeless, sophisticated design.',
