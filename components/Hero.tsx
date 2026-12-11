@@ -7,7 +7,7 @@ export default function Hero({ t }: { t: Dict }) {
       <div className="relative z-10 text-center max-w-4xl px-4">
         <div className="rise"
         >
-          <h1 className="text-foreground mb-8 md:mb-10">
+          <h1 className="text-[#4d4943] mb-8 md:mb-10">
             <span className="sr-only">EM Architecture</span>
             <Logo className="mx-auto w-[min(80vw,540px)] h-auto" />
           </h1>
