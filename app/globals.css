@@ -11,18 +11,16 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
-  --font-serif: var(--font-cormorant);
-  --font-sans: var(--font-cormorant);
-  /* Cormorant's 300 is too thin for small text: "light" draws at 400 */
-  --font-weight-light: 400;
+  --font-serif: var(--font-montserrat);
+  --font-sans: var(--font-montserrat);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-cormorant), Georgia, serif;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
   /* a little more air between words, for a calmer, more editorial read */
-  word-spacing: 0.06em;
+  word-spacing: 0.04em;
   position: relative;
 }
 

@@ -1,14 +1,14 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import './globals.css';
-import { cormorant } from '@/lib/fonts';
+import { cormorant, montserrat } from '@/lib/fonts';
 
 export const metadata: Metadata = { title: 'Page not found | EM Architecture', robots: { index: false } };
 
 export default function NotFound() {
   return (
     <html lang="en">
-      <body className={`${cormorant.variable} antialiased`}>
+      <body className={`${montserrat.variable} ${cormorant.variable} antialiased`}>
     <div className="relative h-screen flex items-center justify-center px-6 md:px-12">
       <div className="relative z-10 text-center max-w-2xl">
         <div className="rise"

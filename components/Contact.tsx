@@ -56,7 +56,7 @@ export default function Contact({ t }: { t: Dict }) {
       <div className="relative z-10 max-w-2xl w-full">
         <div className="reveal"
         >
-          <h2 className="font-serif text-xl sm:text-2xl md:text-3xl font-light tracking-[0.06em] text-foreground mb-6 md:mb-8 text-center">
+          <h2 className="font-serif uppercase text-lg md:text-xl font-light tracking-[0.28em] text-foreground mb-10 md:mb-12 text-center">
             {c.title}
           </h2>
 
@@ -67,7 +67,7 @@ export default function Contact({ t }: { t: Dict }) {
             <div>
               <label
                 htmlFor="name"
-                className="block text-[0.7rem] sm:text-[0.75rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light mb-2 sm:mb-3"
+                className="block text-[0.62rem] sm:text-[0.66rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light mb-2 sm:mb-3"
               >
                 {c.name}
               </label>
@@ -86,7 +86,7 @@ export default function Contact({ t }: { t: Dict }) {
             <div>
               <label
                 htmlFor="email"
-                className="block text-[0.7rem] sm:text-[0.75rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light mb-2 sm:mb-3"
+                className="block text-[0.62rem] sm:text-[0.66rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light mb-2 sm:mb-3"
               >
                 {c.email}
               </label>
@@ -105,7 +105,7 @@ export default function Contact({ t }: { t: Dict }) {
             <div>
               <label
                 htmlFor="message"
-                className="block text-[0.7rem] sm:text-[0.75rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light mb-2 sm:mb-3"
+                className="block text-[0.62rem] sm:text-[0.66rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light mb-2 sm:mb-3"
               >
                 {c.message}
               </label>
@@ -125,7 +125,7 @@ export default function Contact({ t }: { t: Dict }) {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 border border-foreground/20 text-foreground hover:bg-foreground hover:text-background transition-all duration-300 tracking-[0.3em] uppercase text-[0.72rem] sm:text-[0.78rem] font-medium font-light disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
+                className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 border border-foreground/20 text-foreground hover:bg-foreground hover:text-background transition-all duration-300 tracking-[0.3em] uppercase text-[0.64rem] sm:text-[0.68rem] font-medium disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
               >
                 {status === 'loading' ? c.sending : c.send}
               </button>
@@ -152,12 +152,12 @@ export default function Contact({ t }: { t: Dict }) {
             <div
               className="reveal text-center space-y-3 md:space-y-4"
              style={{ transitionDelay: '0.3s' }}>
-              <p className="text-[0.7rem] sm:text-[0.75rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light">
+              <p className="text-[0.62rem] sm:text-[0.66rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light">
                 {c.email}
               </p>
               <a
                 href="mailto:info@em-architecture.com"
-                className="block text-base tracking-[0.04em] text-foreground/80 hover:text-accent transition-colors duration-300 active:text-accent"
+                className="block text-[0.9rem] tracking-[0.04em] font-light text-foreground/80 hover:text-accent transition-colors duration-300 active:text-accent"
               >
                 info@em-architecture.com
               </a>
@@ -166,10 +166,10 @@ export default function Contact({ t }: { t: Dict }) {
             <div
               className="reveal text-center space-y-3 md:space-y-4"
              style={{ transitionDelay: '0.4s' }}>
-              <p className="text-[0.7rem] sm:text-[0.75rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light">
+              <p className="text-[0.62rem] sm:text-[0.66rem] font-medium tracking-[0.3em] uppercase text-foreground/60 font-light">
                 {c.location}
               </p>
-              <p className="text-base tracking-[0.04em] text-foreground/80 font-light">
+              <p className="text-[0.9rem] tracking-[0.04em] font-light text-foreground/80 font-light">
                 {t.hero.place}
                 <br />
                 {c.country}
