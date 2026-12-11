@@ -1,3 +1,4 @@
+import Logo from '@/components/Logo';
 import type { Dict } from '@/lib/i18n';
 
 export default function Hero({ t }: { t: Dict }) {
@@ -6,8 +7,9 @@ export default function Hero({ t }: { t: Dict }) {
       <div className="relative z-10 text-center max-w-4xl px-4">
         <div className="rise"
         >
-          <h1 className="font-serif font-light text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-foreground mb-6 md:mb-8">
-            EM Architecture
+          <h1 className="text-foreground mb-8 md:mb-10">
+            <span className="sr-only">EM Architecture</span>
+            <Logo className="mx-auto w-[min(80vw,540px)] h-auto" />
           </h1>
         </div>
 
