@@ -1,18 +1,22 @@
-import { Cormorant_Garamond, Montserrat } from 'next/font/google';
+import localFont from 'next/font/local';
 
-// the site's text face
-export const montserrat = Montserrat({
+// Fonts live in the repo (app/fonts) so builds never depend on a Google Fonts download.
+
+// The site's text face: Montserrat, variable weight 300-500, plus light italic for the quote.
+export const montserrat = localFont({
   variable: '--font-montserrat',
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  style: ['normal', 'italic'],
+  src: [
+    { path: '../app/fonts/montserrat-latin.woff2', weight: '300 500', style: 'normal' },
+    { path: '../app/fonts/montserrat-italic-latin.woff2', weight: '300', style: 'italic' },
+  ],
   display: 'swap',
+  fallback: ['system-ui', 'sans-serif'],
 });
 
-// only used by the logo
-export const cormorant = Cormorant_Garamond({
+// Only used by the logo.
+export const cormorant = localFont({
   variable: '--font-cormorant',
-  subsets: ['latin'],
-  weight: ['400'],
+  src: [{ path: '../app/fonts/cormorant-garamond-400-latin.woff2', weight: '400', style: 'normal' }],
   display: 'swap',
+  fallback: ['Georgia', 'serif'],
 });

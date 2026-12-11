@@ -10,8 +10,8 @@ const en = {
   about: {
     title: 'About',
     alt: 'Portrait of the architect behind EM Architecture',
-    p1: 'EM Architecture is a high-end architectural design studio based in Brasschaat and Antwerp, dedicated to creating exceptional spaces that balance timeless sophistication with contemporary vision.',
-    p2: 'With a meticulous attention to detail and a deep understanding of materiality, light, and form, we craft architectural solutions that are both beautiful and enduring.',
+    p1: 'EM Architecture is an architecture studio in Brasschaat and Antwerp for high-end homes, renovations and interiors. We design timeless spaces with a contemporary eye.',
+    p2: 'With close attention to detail and a sharp feel for material, light and form, we make architecture that is beautiful and stays that way.',
     servicesTitle: 'Services',
     services: ['Residential Architecture', 'Commercial Design', 'Renovation & Restoration', 'Interior Architecture', 'Design Consultation'],
     areasTitle: 'Areas served',
