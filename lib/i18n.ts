@@ -15,7 +15,7 @@ const en = {
     servicesTitle: 'Services',
     services: ['Residential Architecture', 'Commercial Design', 'Renovation & Restoration', 'Interior Architecture', 'Design Consultation'],
     areasTitle: 'Areas served',
-    areas: 'Brasschaat, Antwerp, Antwerpen, and surrounding regions in Belgium',
+    areas: 'Brasschaat, Antwerp and the surrounding towns',
   },
   portfolio: {
     type: 'Residential',
@@ -61,7 +61,7 @@ const nl: typeof en = {
   },
   portfolio: {
     type: 'Woning',
-    quote: 'Twee keer meten, één keer publiceren.',
+    quote: 'Measure twice, publish once.', // kept in English on purpose
     line: 'We tonen een project pas als elk detail klopt. Binnenkort meer.',
   },
   contact: {
