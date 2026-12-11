@@ -5,8 +5,8 @@ export default function About({ t }: { t: Dict }) {
   const a = t.about;
   return (
     <div className="relative min-h-screen flex items-center justify-center px-6 md:px-12 pt-28 pb-24 md:py-24">
-      <div className="relative z-10 w-full max-w-5xl grid md:grid-cols-[5fr_6fr] gap-12 md:gap-24 items-center">
-        <div className="reveal relative mx-auto w-[58%] max-w-[240px] md:w-[75%] md:max-w-[330px] aspect-[3/4] overflow-hidden">
+      <div className="relative z-10 w-full max-w-5xl grid md:grid-cols-[5fr_6fr] gap-12 md:gap-24 items-center md:items-start">
+        <div className="reveal relative mx-auto md:mt-[5.8rem] w-[58%] max-w-[240px] md:w-[75%] md:max-w-[330px] aspect-[3/4] overflow-hidden">
           <Image
             src="/images/about-portrait.jpg"
             alt={a.alt}
@@ -22,7 +22,7 @@ export default function About({ t }: { t: Dict }) {
           >
             {a.title}
           </h2>
-          <div style={{ transitionDelay: '0.1s' }} className="reveal mt-6 h-px w-12 bg-foreground/20 mx-auto md:mx-0" />
+          <div style={{ transitionDelay: '0.1s' }} className="reveal mt-6 h-px w-20 md:w-24 bg-foreground/25 mx-auto md:mx-0" />
 
           <p style={{ transitionDelay: '0.2s' }}
             className="reveal mt-10 text-[0.88rem] sm:text-[0.93rem] font-light leading-[2] tracking-[0.015em] text-foreground/80 max-w-xl mx-auto md:mx-0"
@@ -38,7 +38,7 @@ export default function About({ t }: { t: Dict }) {
           <div style={{ transitionDelay: '0.4s' }} className="reveal mt-14 grid sm:grid-cols-2 gap-10 max-w-xl mx-auto md:mx-0">
             <div>
               <h3 className="text-[0.62rem] font-medium tracking-[0.32em] uppercase text-foreground/60 font-light mb-4">{a.servicesTitle}</h3>
-              <ul className="space-y-2 text-[0.85rem] sm:text-[0.9rem] tracking-[0.015em] font-light text-foreground/80">
+              <ul className="text-[0.8rem] sm:text-[0.84rem] leading-[2.1] tracking-[0.015em] font-light text-foreground/80">
                 {a.services.map((s) => (
                   <li key={s}>{s}</li>
                 ))}
@@ -46,7 +46,7 @@ export default function About({ t }: { t: Dict }) {
             </div>
             <div>
               <h3 className="text-[0.62rem] font-medium tracking-[0.32em] uppercase text-foreground/60 font-light mb-4">{a.areasTitle}</h3>
-              <p className="text-[0.85rem] sm:text-[0.9rem] font-light leading-[2] tracking-[0.015em] text-foreground/80">
+              <p className="text-[0.8rem] sm:text-[0.84rem] font-light leading-[2.1] tracking-[0.015em] text-foreground/80">
                 {a.areas}
               </p>
             </div>

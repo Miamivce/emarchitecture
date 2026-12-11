@@ -20,7 +20,7 @@ export default function Portfolio({ t }: { t: Dict }) {
         <div
           className="reveal mt-8 md:mt-10"
          style={{ transitionDelay: '0.5s' }}>
-          <div className="w-16 md:w-24 h-px bg-foreground/20 mx-auto mb-6 md:mb-8" />
+          <div className="w-12 md:w-16 h-px bg-foreground/12 mx-auto mb-6 md:mb-8" />
           <p lang="en" className="font-serif italic font-light text-[0.95rem] sm:text-lg md:text-xl tracking-[0.04em] leading-relaxed text-foreground/75">
             {t.portfolio.quote}
           </p>

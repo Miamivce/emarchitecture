@@ -7,10 +7,14 @@ export default function Hero({ t }: { t: Dict }) {
       <div className="relative z-10 text-center max-w-4xl px-4">
         <div className="rise"
         >
-          <h1 className="text-[#4d4943] mb-8 md:mb-10">
+          <h1 className="text-[#4d4943] mb-10 md:mb-12">
             <span className="sr-only">EM Architecture, {t.hero.role}</span>
             <Logo className="mx-auto w-[min(80vw,540px)] h-auto" />
           </h1>
+        </div>
+
+        <div className="rise mb-8 md:mb-10" style={{ animationDelay: '0.5s' }}>
+          <div className="w-16 md:w-24 h-px bg-foreground/25 mx-auto" />
         </div>
 
         <div
@@ -21,11 +25,6 @@ export default function Hero({ t }: { t: Dict }) {
           </p>
         </div>
 
-        <div
-          className="rise mt-12 md:mt-16"
-         style={{ animationDelay: '0.8s' }}>
-          <div className="w-16 md:w-24 h-px bg-foreground/20 mx-auto" />
-        </div>
       </div>
     </div>
   );
