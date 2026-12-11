@@ -61,7 +61,7 @@ Paragraphs use `text-balance` so no word is left alone on the last line. The own
 
 ## Performance (the owner is sensitive to scroll lag)
 
-- The Vijverhuis house is a pre-rendered video (`public/vijverhuis/{land,port}-2.{av1,h264}.mp4`) with webp posters, played by `components/Backdrop.tsx`. Never put a live 3D scene back on the page.
+- The Vijverhuis house is a pre-rendered video (`public/vijverhuis/{land,port}-3.{av1,hevc,h264}.mp4` (landscape rendered at 2560x1440; AV1, then HEVC for Safari, then 1080p H.264; about 5MB each)) with webp posters, played by `components/Backdrop.tsx`. Never put a live 3D scene back on the page.
 - The home background is a light-study shader (`lib/lightStudy.js`). Keep it cheap.
 - The fixed background layers use `will-change: transform`. Don't add `backdrop-filter`, big box-shadows or blur on scrolling elements.
 

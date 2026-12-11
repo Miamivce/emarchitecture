@@ -96,6 +96,12 @@ export function LightStudyBackground() {
  * separate portrait cut for phones) only downloads when the visitor scrolls near, plays only
  * while on screen, and is skipped entirely for reduced-motion and data-saver users.
  */
+// landscape: 2560x1440 (AV1, HEVC) and 1920x1080 (H.264); portrait: 1080x1920
+const CODECS = {
+  land: { av1: 'av01.0.12M.08', hevc: 'hvc1.1.6.L150.B0', h264: 'avc1.640032' },
+  port: { av1: 'av01.0.08M.08', hevc: 'hvc1.1.6.L120.B0', h264: 'avc1.640032' },
+} as const;
+
 export function VijverhuisBackground() {
   const wrap = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -145,8 +151,10 @@ export function VijverhuisBackground() {
           disablePictureInPicture
           onPlaying={() => setPlayingCut(cut)}
         >
-          <source src={`/vijverhuis/${cut}-2.av1.mp4`} type='video/mp4; codecs="av01.0.08M.08"' />
-          <source src={`/vijverhuis/${cut}-2.h264.mp4`} type='video/mp4; codecs="avc1.640028"' />
+          {/* AV1 first (smallest), HEVC for Safari on Macs and iPhones without AV1, H.264 as the last resort */}
+          <source src={`/vijverhuis/${cut}-3.av1.mp4`} type={`video/mp4; codecs="${CODECS[cut].av1}"`} />
+          <source src={`/vijverhuis/${cut}-3.hevc.mp4`} type={`video/mp4; codecs="${CODECS[cut].hevc}"`} />
+          <source src={`/vijverhuis/${cut}-3.h264.mp4`} type={`video/mp4; codecs="${CODECS[cut].h264}"`} />
         </video>
       )}
       <div
