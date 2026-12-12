@@ -7,8 +7,8 @@ const LANGS: Lang[] = ['en', 'nl'];
 export default function MenuNavigation({ activeSection, lang }: { activeSection: string; lang: Lang }) {
   const t = DICT[lang].nav;
   return (
-    <nav className="rise fixed top-0 inset-x-0 md:left-auto z-50 px-4 pt-5 pb-8 md:p-12 bg-gradient-to-b from-background/90 via-background/60 to-transparent md:bg-none" style={{ animationDelay: '0.5s' }} aria-label={t.label}>
-      <ul className="flex flex-wrap md:flex-col justify-center md:items-end gap-x-5 gap-y-2 md:gap-6 text-[0.6rem] sm:text-[0.66rem] font-medium tracking-[0.26em] md:tracking-[0.3em] uppercase">
+    <nav className="rise fixed top-0 right-0 z-50 p-6 md:p-12" style={{ animationDelay: '0.5s' }} aria-label={t.label}>
+      <ul className="flex flex-col items-end gap-4 md:gap-6 text-[0.62rem] sm:text-[0.66rem] font-medium tracking-[0.3em] uppercase">
         {SECTIONS.map((id) => {
           const active = activeSection === id;
           return (
@@ -30,7 +30,7 @@ export default function MenuNavigation({ activeSection, lang }: { activeSection:
             </li>
           );
         })}
-        <li className="md:mt-3 flex gap-2 text-[0.6rem] sm:text-[0.64rem] tracking-[0.26em] font-medium" aria-label={t.language}>
+        <li className="mt-2 md:mt-3 flex gap-2 text-[0.6rem] sm:text-[0.64rem] tracking-[0.3em] font-medium" aria-label={t.language}>
           {LANGS.map((l, i) => (
             <span key={l} className="flex gap-2">
               {i > 0 && <span className="text-foreground/20">/</span>}

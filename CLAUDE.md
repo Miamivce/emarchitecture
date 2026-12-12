@@ -49,7 +49,7 @@ Paragraphs use `text-balance` so no word is left alone on the last line. The own
 - Generous whitespace: sections are `min-h-screen`, and blocks sit `mt-10` to `mt-14` apart.
 - About: the photo has sharp edges (no rounded corners, no feathered or oval mask; that looked like a funeral card). Its top lines up exactly with the first paragraph (`md:items-start` plus `md:mt-[5.8rem]`). If the heading block changes height, re-measure. The Services and Areas columns must start at the same height.
 - Hero: logo, then a short hairline, then "Brasschaat · Antwerp". The line sits between the logo and the place line, not under it.
-- Menu: vertical, top right on desktop; a centred horizontal row with a soft fade on phones (so it doesn't cover section titles).
+- Menu: vertical, top right, on desktop and on phones. A centred horizontal row on phones was tried and the owner asked for the vertical one back.
 - Entrance animations are CSS only (`.rise`, `.reveal`/`.in` in globals.css, driven by an IntersectionObserver in SitePage). No framer-motion.
 
 ## Copy
