@@ -1,6 +1,6 @@
 export type Lang = 'en' | 'nl';
 
-export const SITE = 'https://em-architecture.com';
+export const SITE = 'https://www.em-architecture.com';
 export const PATH: Record<Lang, string> = { en: '/', nl: '/nl' };
 
 const en = {

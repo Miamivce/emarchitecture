@@ -67,7 +67,7 @@ Paragraphs use `text-balance` so no word is left alone on the last line. The own
 
 ## SEO
 
-Domain em-architecture.com (another business owns em-architecture.be). Metadata and hreflang are in `lib/metadata.ts`, structured data in `components/StructuredData.tsx`, sitemap in `app/sitemap.ts`. The share image is `public/og-image-2.jpg`; rename the file if you change it, because WhatsApp caches by URL. Keep `public/googlef7104a77ca99e920.html` (Search Console verification).
+Domain em-architecture.com (another business owns em-architecture.be). Vercel serves the site on www.em-architecture.com and redirects the bare domain there, so every canonical, sitemap and structured-data URL uses `https://www.em-architecture.com`. Google flags "page with redirect" if they point at the bare domain. Metadata and hreflang are in `lib/metadata.ts`, structured data in `components/StructuredData.tsx`, sitemap in `app/sitemap.ts`. The share image is `public/og-image-2.jpg`; rename the file if you change it, because WhatsApp caches by URL. Keep `public/googlef7104a77ca99e920.html` (Search Console verification).
 
 ## Workflow
 
